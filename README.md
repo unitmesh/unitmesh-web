@@ -6,7 +6,7 @@ Production Next.js 15 web application for **UnitMesh — Global Virtual Banking 
 - **Interactive API Reference**: [https://unitmesh.github.io/api/](https://unitmesh.github.io/api/)
 - **Runtime & Image Contract**: [docs/RUNTIME-CONTRACT.md](./docs/RUNTIME-CONTRACT.md)
 
-> **Virtual Units Disclaimer:** UnitMesh uses **UnitMesh HTS** as its official non-redeemable virtual base accounting unit alongside virtual system currencies (**UMC**, **UMX**, **UMP**, **UMT**) and user-defined custom currencies. UnitMesh does not support real-world fiat currencies; all balances have **zero real-world monetary value**, cannot be redeemed for real money, and do not represent claims against real assets.
+> **Important Legal & Non-Cryptocurrency Disclaimer:** UnitMesh is **NOT** a cryptocurrency, coin, blockchain, token offering, bank, or licensed financial service. It is open-source virtual accounting software provided "AS IS" under the MIT License using closed-loop **UnitMesh HTS** database units (**UMC**, **UMX**, **UMP**, **UMT**, and custom units) with **zero real-world monetary value** — non-tradeable, non-redeemable, and representing no claim against real assets.
 
 ## Architecture & Presentation Boundary
 

@@ -72,13 +72,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
           <div className="flex items-center gap-2 font-semibold text-amber-100">
             <ShieldAlert className="h-4 w-4 text-amber-400" />
-            Non-Redeemable Virtual Units Notice
+            Not a Cryptocurrency / Coin — Virtual Accounting Units Only
           </div>
           <p className="mt-1.5 leading-relaxed text-amber-200/90">
-            UnitMesh uses <strong>UnitMesh HTS</strong> as its official virtual base accounting
-            unit alongside virtual system currencies (UMC, UMX, UMP, UMT). All balances represent
-            non-redeemable virtual units with zero real-world monetary value and do not represent
-            claims against real assets.
+            UnitMesh is <strong>NOT a cryptocurrency, coin, blockchain, or real-money bank</strong>.
+            It is open-source virtual accounting software using closed-loop{" "}
+            <strong>UnitMesh HTS</strong> database units (alongside UMC, UMX, UMP, UMT) with zero
+            real-world monetary value — non-tradeable, non-redeemable, and representing no claim
+            against real assets.
           </p>
         </div>
       </div>
