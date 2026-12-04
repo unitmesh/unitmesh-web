@@ -30,7 +30,7 @@ function AccountsContent() {
   // Create modal
   const [createOpen, setCreateOpen] = useState(searchParams.get("create") === "1");
   const [newName, setNewName] = useState("");
-  const [newCurrency, setNewCurrency] = useState("USD");
+  const [newCurrency, setNewCurrency] = useState("HTS");
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<unknown>(null);
 
@@ -297,7 +297,7 @@ function AccountsContent() {
           <ErrorBanner error={createError} />
           <Input
             label="Account Name"
-            placeholder="Primary USD Vault"
+            placeholder="Primary HTS Vault"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             required

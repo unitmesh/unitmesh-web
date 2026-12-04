@@ -99,7 +99,7 @@ export default function DeveloperPortalPage() {
   // Create App Account Modal
   const [createAcctOpen, setCreateAcctOpen] = useState(false);
   const [appAcctName, setAppAcctName] = useState("");
-  const [appAcctCurrency, setAppAcctCurrency] = useState("USD");
+  const [appAcctCurrency, setAppAcctCurrency] = useState("HTS");
   const [creatingAcct, setCreatingAcct] = useState(false);
 
   // Create Webhook Modal & Deliveries Modal
@@ -883,7 +883,7 @@ curl -X POST https://your-gateway/api/v1/transfers \\
     "fromAccountId": "<app-account-uuid>",
     "toAccountNumber": "UM1234567890",
     "amount": "250.00",
-    "currency": "USD",
+    "currency": "HTS",
     "description": "Game quest reward"
   }'`}
                   </pre>

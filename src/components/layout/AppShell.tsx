@@ -233,8 +233,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
 
         <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-3 text-center text-[11px] text-slate-500">
-          UnitMesh Virtual Banking Infrastructure · All balances represent non-redeemable virtual
-          units with no real-world monetary value.
+          UnitMesh Virtual Banking Infrastructure · Base unit: HTS (Hỗ Trợ Số) · All balances
+          represent non-redeemable virtual units with zero real-world monetary value.
         </footer>
       </div>
     </div>

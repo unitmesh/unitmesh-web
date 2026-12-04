@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnitMesh Web — Next.js Dashboard Documentation</title>
+  <meta name="description" content="Production Next.js 15 App Router dashboard for UnitMesh: global identity auth, HTS (Hỗ Trợ Số) virtual accounts, minting, transfers, conversions, developer portal, and admin console." />
+  <link rel="icon" type="image/svg+xml" href="https://unitmesh.github.io/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unitmesh.github.io/styles.css" />
+  <style>
+    .doc-section { padding: 48px 0; border-bottom: 1px solid var(--border-subtle); }
+    .doc-section:last-of-type { border-bottom: none; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 20px; }
+    .doc-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm); }
+    .doc-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--text-primary); }
+    .doc-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+    .doc-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-surface); margin-top: 16px; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+    .doc-table th { background: var(--bg-surface-2); color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+    .doc-table td { padding: 11px 16px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); vertical-align: top; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-code { background: var(--bg-code); color: #e2e8f0; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 0.84rem; line-height: 1.6; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; border: 1px solid var(--border-subtle); background: var(--bg-surface-2); color: var(--accent-cyan); }
+    .notice-box { margin-top: 20px; padding: 16px 18px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.35); background: var(--accent-amber-soft); color: var(--text-primary); font-size: 0.88rem; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .cta-primary { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; background: var(--accent-indigo-solid); color: #ffffff; text-decoration: none; }
+    .cta-primary:hover { opacity: 0.92; text-decoration: none; }
+    .cta-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); text-decoration: none; }
+    .cta-secondary:hover { background: var(--bg-surface-2); text-decoration: none; }
+    footer.site-footer { padding: 36px 0; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.85rem; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("unitmesh-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="https://unitmesh.github.io/" class="brand" aria-label="UnitMesh Home">
+        <img src="https://unitmesh.github.io/favicon.svg" alt="" width="30" height="30" />
+        <span>UnitMesh</span>
+        <span class="brand-badge mono">web v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="UnitMesh Ecosystem Navigation">
+        <a href="https://unitmesh.github.io/" class="nav-link">Home</a>
+        <a href="https://unitmesh.github.io/api/" class="nav-link">API</a>
+        <a href="https://unitmesh.github.io/identity/" class="nav-link">Identity</a>
+        <a href="https://unitmesh.github.io/payment/" class="nav-link">Payment</a>
+        <a href="https://unitmesh.github.io/platform/" class="nav-link">Platform</a>
+        <a href="https://unitmesh.github.io/web/" class="nav-link active">Web</a>
+        <a href="https://unitmesh.github.io/compose/" class="nav-link">Compose</a>
+        <a href="https://unitmesh.github.io/sdks/" class="nav-link">SDKs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle light or dark theme">
+          <span id="themeLabel" aria-hidden="true">&#9788;</span>
+        </button>
+        <a href="https://github.com/unitmesh/unitmesh-web" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="unitmesh-web on GitHub" title="unitmesh-web repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span>Next.js 15 App Router · React 19 · Strict TypeScript · Standalone OCI Image</span>
+        </div>
+        <h1>
+          <span class="hero-gradient-text">UnitMesh Web</span> Dashboard
+        </h1>
+        <p class="hero-lead">
+          Institutional fintech-grade web interface for UnitMesh — spanning global identity authentication,
+          <strong>HTS (Hỗ Trợ Số)</strong> and virtual system currency accounts, minting, P2P transfers,
+          4-entry FX conversions, custom currencies, the Developer Portal, and the cross-service Admin Console.
+        </p>
+        <div class="cta-group">
+          <a href="#routes" class="cta-primary">Explore 20 App Routes</a>
+          <a href="#codegen" class="cta-secondary">OpenAPI Codegen</a>
+          <a href="https://unitmesh.github.io/api/" class="cta-secondary">Interactive API Docs</a>
+          <a href="https://github.com/unitmesh/unitmesh-web/blob/main/docs/RUNTIME-CONTRACT.md" class="cta-secondary" target="_blank" rel="noopener noreferrer">Runtime Contract</a>
+        </div>
+        <div class="notice-box">
+          <strong>Virtual Units Notice:</strong> UnitMesh uses <strong>HTS (Hỗ Trợ Số)</strong> as its official
+          virtual base accounting unit alongside virtual currencies (<code class="mono">UMC</code>,
+          <code class="mono">UMX</code>, <code class="mono">UMP</code>, <code class="mono">UMT</code>).
+          All balances are non-redeemable virtual units with zero real-world monetary value.
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="boundaries">
+      <div class="container">
+        <h2>Strict Presentation Boundary</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          <code class="mono">unitmesh-web</code> contains zero database access and zero authoritative business logic.
+          All balance-changing operations delegate exclusively to the UnitMesh backend services through
+          <code class="mono">src/lib/api.ts</code>.
+        </p>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <h3>Fixed-Point String Precision</h3>
+            <p>All virtual amounts (<code class="mono">HTS</code>, <code class="mono">UMC</code>, custom tokens) are formatted and summed with pure string &amp; <code class="mono">BigInt</code> helpers — never IEEE-754 floating-point numbers.</p>
+          </div>
+          <div class="doc-card">
+            <h3>Automatic Idempotency &amp; Tracing</h3>
+            <p>Every request includes <code class="mono">X-Request-Id</code> (UUID). All money mutations attach <code class="mono">Idempotency-Key</code> (UUID) across mint, transfer, conversion, burn, reversal, and adjustment endpoints.</p>
+          </div>
+          <div class="doc-card">
+            <h3>Single-Flight 401 Token Refresh</h3>
+            <p>Expired 15-minute access tokens automatically trigger a single-flight <code class="mono">POST /api/v1/auth/refresh</code> rotation and retry seamlessly without duplicate rotations.</p>
+          </div>
+          <div class="doc-card">
+            <h3>Minimal Standalone Container</h3>
+            <p>Multi-stage <code class="mono">node:22-alpine</code> Dockerfile running as non-root <code class="mono">nextjs</code> (UID 1001) with built-in <code class="mono">HEALTHCHECK</code> on <code class="mono">/api/health</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="routes">
+      <div class="container">
+        <h2>Complete App Router Inventory (20 Routes)</h2>
+        <p style="color: var(--text-secondary);">All interactive pages wired to Identity, Payment, and Platform v1 REST APIs.</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Area</th>
+                <th>Capabilities &amp; Backend Integration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">/</td><td><span class="pill">User Dashboard</span></td><td>Portfolio balances grouped by virtual currency (<code class="mono">HTS</code>, <code class="mono">UMC</code>, etc.), account cards, recent ledger table, quick actions.</td></tr>
+              <tr><td class="mono">/accounts</td><td><span class="pill">User Dashboard</span></td><td>Filter personal/application accounts, create personal accounts, inspect account detail &amp; transactions, copy <code class="mono">UM...</code> identifier, close zero-balance accounts.</td></tr>
+              <tr><td class="mono">/mint</td><td><span class="pill">User Dashboard</span></td><td>Select account, fetch live limits from <code class="mono">/api/v1/mint/limits</code>, review &amp; confirm virtual issuance with <code class="mono">Idempotency-Key</code>.</td></tr>
+              <tr><td class="mono">/transfer</td><td><span class="pill">User Dashboard</span></td><td>Same-currency transfers by <code class="mono">UM...</code> account number or <code class="mono">@username</code> lookup with <code class="mono">AMBIGUOUS_RECIPIENT</code> account picker.</td></tr>
+              <tr><td class="mono">/convert</td><td><span class="pill">User Dashboard</span></td><td>Live FX quote preview (<code class="mono">/api/v1/conversions/quote</code>) showing rate, version, and <code class="mono">HALF_UP</code> rounding; 4-entry conversion execution + <strong>Burn Supply</strong> tab.</td></tr>
+              <tr><td class="mono">/transactions</td><td><span class="pill">User Dashboard</span></td><td>Paginated history with currency, type, status, direction, and UTC date filters; clickable modal displaying counterparty public info, FX snapshot, and ledger entries.</td></tr>
+              <tr><td class="mono">/currencies</td><td><span class="pill">User Dashboard</span></td><td>System virtual currencies (<code class="mono">HTS</code>, <code class="mono">UMC</code>, <code class="mono">UMX</code>, <code class="mono">UMP</code>, <code class="mono">UMT</code>), versioned rate history, custom currency creation &amp; owner rate/transfer management.</td></tr>
+              <tr><td class="mono">/profile</td><td><span class="pill">User Dashboard</span></td><td>Global identity summary, edit display name/avatar, active refresh sessions list with revoke &amp; <code class="mono">logout-all</code>, one-click <code class="mono">DEVELOPER</code> role opt-in.</td></tr>
+              <tr><td class="mono">/developer</td><td><span class="pill">Developer Portal</span></td><td>Projects, scoped API keys (one-time raw secret modal), OAuth2 PKCE apps, project <code class="mono">APPLICATION</code> accounts, webhooks &amp; delivery retries, API request logs, SDK quickstart.</td></tr>
+              <tr><td class="mono">/admin</td><td><span class="pill">Admin Console</span></td><td>Role-gated (<code class="mono">ADMIN</code>): system stats, JWT key rotation, user/role management, account freeze/unfreeze/close, currencies &amp; rates, minting policies, ledger reversals/adjustments/drift repair, platform monitoring, and service audit logs.</td></tr>
+              <tr><td class="mono">/login</td><td><span class="pill">Auth</span></td><td>Email or username + password login via <code class="mono">POST /api/v1/auth/login</code>.</td></tr>
+              <tr><td class="mono">/register</td><td><span class="pill">Auth</span></td><td>Global UnitMesh identity registration via <code class="mono">POST /api/v1/auth/register</code>.</td></tr>
+              <tr><td class="mono">/verify-email</td><td><span class="pill">Auth</span></td><td>Automatic verification from <code class="mono">?token=</code> query or manual input + resend verification email.</td></tr>
+              <tr><td class="mono">/forgot-password</td><td><span class="pill">Auth</span></td><td>Request single-use password reset token (1h TTL).</td></tr>
+              <tr><td class="mono">/reset-password</td><td><span class="pill">Auth</span></td><td>Complete password reset with token and rotate existing refresh sessions.</td></tr>
+              <tr><td class="mono">/oauth/consent</td><td><span class="pill">Auth · OAuth2</span></td><td>OAuth2 PKCE scope review &amp; user approve/deny flow via <code class="mono">POST /api/v1/oauth/consent</code>.</td></tr>
+              <tr><td class="mono">/api/health</td><td><span class="pill">Probe</span></td><td>Dynamic route handler returning <code class="mono">200 OK</code> <code class="mono">{"status":"UP","service":"unitmesh-web"}</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="codegen">
+      <div class="container">
+        <h2>OpenAPI TypeScript Codegen</h2>
+        <p style="color: var(--text-secondary); max-width: 780px;">
+          Authoritative OpenAPI 3.0.1 contracts from Identity, Payment, and Platform services are checked into
+          <code class="mono">openapi/</code> and compiled into strongly-typed TypeScript definitions via
+          <code class="mono">openapi-typescript</code>.
+        </p>
+        <pre class="doc-code mono"># Regenerate TypeScript types from OpenAPI YAML specs
+npm run codegen
+
+# Generated modules:
+# - src/lib/generated/identity.ts  (from openapi/identity-openapi.yaml)
+# - src/lib/generated/payment.ts   (from openapi/payment-openapi.yaml)
+# - src/lib/generated/platform.ts  (from openapi/platform-openapi.yaml)
+# - src/lib/generated/index.ts     (convenience namespace re-exports)
+
+# Verify strict TypeScript &amp; standalone Next.js production build
+npm run typecheck &amp;&amp; npm run build</pre>
+      </div>
+    </section>
+
+    <section class="doc-section" id="runtime">
+      <div class="container">
+        <h2>Environment Variables &amp; Runtime Contract</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Phase</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">NEXT_PUBLIC_API_BASE_URL</td>
+                <td>Build-time (<code class="mono">ARG</code>)</td>
+                <td class="mono">""</td>
+                <td>Base URL prepended to <code class="mono">/api/v1/**</code> requests. Leave empty behind a same-origin reverse proxy (recommended in <code class="mono">unitmesh-compose</code>).</td>
+              </tr>
+              <tr>
+                <td class="mono">PORT</td>
+                <td>Runtime</td>
+                <td class="mono">3000</td>
+                <td>HTTP listen port for standalone Next.js server (<code class="mono">server.js</code>).</td>
+              </tr>
+              <tr>
+                <td class="mono">HOSTNAME</td>
+                <td>Runtime</td>
+                <td class="mono">0.0.0.0</td>
+                <td>Container network bind interface.</td>
+              </tr>
+              <tr>
+                <td class="mono">NODE_ENV</td>
+                <td>Runtime</td>
+                <td class="mono">production</td>
+                <td>Production Node.js runtime mode.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 16px; color: var(--text-secondary); font-size: 0.875rem;">
+          <strong>Deployment Boundary:</strong> UnitMesh supplies source code, OCI images
+          (<code class="mono">ghcr.io/unitmesh/unitmesh-web:1.0.0</code>), and Docker Compose
+          (<code class="mono">unitmesh-compose</code>). Kubernetes manifests, Helm charts, Kustomize overlays,
+          ArgoCD applications, and GitOps repositories are explicitly not supplied.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+      <span>UnitMesh Web · Next.js 15 Dashboard · Base Unit: HTS (Hỗ Trợ Số) — Non-Redeemable Virtual Units</span>
+      <span><a href="https://unitmesh.github.io/">Portal Home</a> · <a href="https://unitmesh.github.io/api/">API Docs</a> · <a href="https://github.com/unitmesh/unitmesh-web">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var label = document.getElementById("themeLabel");
+      function sync() {
+        var cur = document.documentElement.getAttribute("data-theme") || "dark";
+        if (label) label.textContent = cur === "dark" ? "\u2600" : "\u263E";
+      }
+      sync();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("unitmesh-theme", next); } catch (e) {}
+          sync();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

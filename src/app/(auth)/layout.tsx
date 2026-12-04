@@ -75,9 +75,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Non-Redeemable Virtual Units Notice
           </div>
           <p className="mt-1.5 leading-relaxed text-amber-200/90">
-            All balances on UnitMesh represent virtual units only. They have no real-world monetary
-            value, cannot be redeemed for real money, and do not represent claims against real
-            assets.
+            UnitMesh uses <strong>HTS (Hỗ Trợ Số)</strong> as its official virtual base accounting
+            unit alongside virtual system currencies (UMC, UMX, UMP, UMT). All balances represent
+            non-redeemable virtual units with zero real-world monetary value and do not represent
+            claims against real assets.
           </p>
         </div>
       </div>

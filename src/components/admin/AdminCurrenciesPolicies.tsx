@@ -30,15 +30,15 @@ export function AdminCurrenciesPoliciesSection() {
 
   // Set Exchange Rate Modal
   const [rateModal, setRateModal] = useState(false);
-  const [srcCode, setSrcCode] = useState("USD");
-  const [tgtCode, setTgtCode] = useState("EUR");
-  const [rateValue, setRateValue] = useState("0.92");
+  const [srcCode, setSrcCode] = useState("HTS");
+  const [tgtCode, setTgtCode] = useState("UMC");
+  const [rateValue, setRateValue] = useState("0.10");
   const [savingRate, setSavingRate] = useState(false);
 
   // Create Minting Policy Modal
   const [policyModal, setPolicyModal] = useState(false);
   const [policyScope, setPolicyScope] = useState<"PLATFORM" | "CURRENCY" | "USER">("CURRENCY");
-  const [policyCurrency, setPolicyCurrency] = useState("USD");
+  const [policyCurrency, setPolicyCurrency] = useState("HTS");
   const [policyUserId, setPolicyUserId] = useState("");
   const [policyLimitType, setPolicyLimitType] = useState<MintingPolicy["limitType"]>("DAILY");
   const [policyAmount, setPolicyAmount] = useState("50000.00");
@@ -301,14 +301,14 @@ export function AdminCurrenciesPoliciesSection() {
           <div className="grid grid-cols-2 gap-3">
             <Input
               label="Code"
-              placeholder="CHF"
+              placeholder="UMV"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               required
             />
             <Input
               label="Symbol"
-              placeholder="Fr"
+              placeholder="UV"
               value={symbol}
               onChange={(e) => setSymbol(e.target.value)}
               required
@@ -316,7 +316,7 @@ export function AdminCurrenciesPoliciesSection() {
           </div>
           <Input
             label="Name"
-            placeholder="Swiss Franc (Virtual)"
+            placeholder="UnitMesh Voucher (Virtual)"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required

@@ -141,7 +141,7 @@ export default function OverviewPage() {
             {balancesByCurrency.length === 0 ? (
               <EmptyState
                 title="No virtual accounts yet"
-                description="Create your first personal virtual account in USD, EUR, UMC, or a custom currency to get started."
+                description="Create your first personal virtual account in HTS (Hỗ Trợ Số), UMC, UMX, UMP, UMT, or a custom currency to get started."
                 icon={<Wallet className="h-5 w-5" />}
                 action={
                   <Link
