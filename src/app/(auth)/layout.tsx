@@ -75,7 +75,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Non-Redeemable Virtual Units Notice
           </div>
           <p className="mt-1.5 leading-relaxed text-amber-200/90">
-            UnitMesh uses <strong>HTS (Hỗ Trợ Số)</strong> as its official virtual base accounting
+            UnitMesh uses <strong>UnitMesh HTS</strong> as its official virtual base accounting
             unit alongside virtual system currencies (UMC, UMX, UMP, UMT). All balances represent
             non-redeemable virtual units with zero real-world monetary value and do not represent
             claims against real assets.
@@ -97,5 +97,5 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </p>
       </div>
     </div>
-  );
+);
 }

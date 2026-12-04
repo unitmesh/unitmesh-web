@@ -125,7 +125,7 @@ export default function OverviewPage() {
 
       {loading ? (
         <LoadingState label="Loading portfolio balances and recent ledger activity..." />
-      ) : (
+    ) : (
         <>
           {/* Total Balances by Currency */}
           <div>
@@ -141,7 +141,7 @@ export default function OverviewPage() {
             {balancesByCurrency.length === 0 ? (
               <EmptyState
                 title="No virtual accounts yet"
-                description="Create your first personal virtual account in HTS (Hỗ Trợ Số), UMC, UMX, UMP, UMT, or a custom currency to get started."
+                description="Create your first personal virtual account in UnitMesh HTS, UMC, UMX, UMP, UMT, or a custom currency to get started."
                 icon={<Wallet className="h-5 w-5" />}
                 action={
                   <Link
@@ -153,7 +153,7 @@ export default function OverviewPage() {
                   </Link>
                 }
               />
-            ) : (
+          ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {balancesByCurrency.map((group) => (
                   <Card key={group.code} className="transition-shadow hover:shadow-md">
@@ -173,9 +173,9 @@ export default function OverviewPage() {
                       </p>
                     </CardBody>
                   </Card>
-                ))}
+              ))}
               </div>
-            )}
+          )}
           </div>
 
           {/* Accounts & Recent Transactions Grid */}
@@ -199,7 +199,7 @@ export default function OverviewPage() {
                   <div className="p-6 text-center text-xs text-slate-500">
                     No accounts to display.
                   </div>
-                ) : (
+              ) : (
                   accounts.slice(0, 6).map((acc) => (
                     <div
                       key={acc.id}
@@ -225,15 +225,15 @@ export default function OverviewPage() {
                           {formatDecimalString(
                             acc.availableBalance ?? acc.balance,
                             acc.decimalPlaces ?? 2
-                          )}
+                        )}
                         </div>
                         <div className="text-[11px] font-medium text-slate-500">
                           {acc.currencyCode}
                         </div>
                       </div>
                     </div>
-                  ))
-                )}
+                ))
+              )}
               </CardBody>
             </Card>
 
@@ -256,7 +256,7 @@ export default function OverviewPage() {
                   <div className="p-8 text-center text-xs text-slate-500">
                     No ledger transactions recorded yet. Try minting virtual units to your account.
                   </div>
-                ) : (
+              ) : (
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       <tr>
@@ -281,7 +281,7 @@ export default function OverviewPage() {
                               <p className="max-w-[180px] truncate text-[11px] text-slate-500">
                                 {tx.description}
                               </p>
-                            )}
+                          )}
                           </td>
                           <td className="px-4 py-3">
                             <StatusBadge status={tx.transactionType} />
@@ -297,15 +297,15 @@ export default function OverviewPage() {
                             {formatUtcTimestamp(tx.postedAt ?? tx.createdAt)}
                           </td>
                         </tr>
-                      ))}
+                    ))}
                     </tbody>
                   </table>
-                )}
+              )}
               </div>
             </Card>
           </div>
         </>
-      )}
+    )}
     </div>
-  );
+);
 }

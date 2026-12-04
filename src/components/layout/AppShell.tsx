@@ -82,7 +82,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <span>{item.label}</span>
         </Link>
-      );
+    );
     });
 
   const mainNav = NAV_ITEMS.filter((i) => i.section === "main");
@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-slate-400">
                 Opt-in
               </span>
-            )}
+          )}
           </div>
           {renderLinks(platformNav)}
         </div>
@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             {renderLinks(adminNav)}
           </div>
-        )}
+      )}
       </nav>
 
       <div className="border-t border-slate-800/80 p-4">
@@ -167,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
     </div>
-  );
+);
 
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
@@ -185,7 +185,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <div className="relative z-10 w-64 max-w-[80vw]">{sidebarContent}</div>
         </div>
-      )}
+    )}
 
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-1 flex-col lg:pl-64">
@@ -216,7 +216,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 {role}
               </Badge>
-            ))}
+          ))}
             <button
               type="button"
               onClick={() => window.location.reload()}
@@ -233,10 +233,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
 
         <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-3 text-center text-[11px] text-slate-500">
-          UnitMesh Virtual Banking Infrastructure · Base unit: HTS (Hỗ Trợ Số) · All balances
+          UnitMesh Virtual Banking Infrastructure · Base unit: UnitMesh HTS · All balances
           represent non-redeemable virtual units with zero real-world monetary value.
         </footer>
       </div>
     </div>
-  );
+);
 }
